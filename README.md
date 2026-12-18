@@ -37,7 +37,7 @@ NmiCaptureWorker（PASSIVE）
   └─ 按周期等待下一轮（≤50 ms 用 QPC 忙等）
 ```
 
-NMI 回调只做三件事：读硬件帧、验证用户态 RIP、发布样本（附 PID/TID 和可选 LBR 条目）。完整流程见 [DRIVER_FLOW.md](DRIVER_FLOW.md)。
+NMI 回调只做三件事：读硬件帧、验证用户态 RIP、发布样本（附 PID/TID 和可选 LBR 条目）。工作线程消费样本后，在 PASSIVE 阶段查询内存并按当前 RIP 和可选 LBR 归因生成候选。
 
 ### 当前 RIP 判定
 
@@ -83,7 +83,6 @@ LBR 是每逻辑 CPU 的历史，不是每线程独立保存；可能混入同�
 .
 ├─ NmiCallbackShellcodeDetector.sln
 ├─ README.md
-├─ DRIVER_FLOW.md
 ├─ .gitignore
 ├─ NmiCallbackShellcodeDetector/
 │  ├─ driver.c / driver.h      驱动入口、IOCTL、生命周期、LBR 初始化
@@ -194,6 +193,9 @@ sc.exe delete NmiCallbackShellcodeDetector
 
 ## 开发说明
 
-- `DRIVER_FLOW.md` 记录当前驱动从 `DriverEntry` 到卸载的完整执行顺序，以及 NMI 回调/PASSIVE 分析的并发边界。
 - 使用 MSVC `/W4 /WX` 构建；仓库未包含二进制、构建输出、签名证书或测试 payload。
 - 参考了 `ac-master` 的 NMI `TSS.IST3` 硬件帧读取思路；本项目的应用层判定、LBR 归因、环形缓冲和控制接口为独立实现。
+
+## License
+
+Apache License 2.0，见 [LICENSE](LICENSE)。
