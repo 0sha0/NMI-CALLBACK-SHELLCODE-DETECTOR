@@ -1,0 +1,49 @@
+;
+; NmiCallbackShellcodeDetector.inf
+;
+; 这是不绑定具体硬件的 primitive driver 安装包。
+; 驱动代码使用 ExAllocatePool2，实际目标系统为 Windows 10 2004+ / Windows 11 x64。
+; 不再使用 [Manufacturer]/[Models]，否则 InfVerif 会报 1297（设备驱动但没有设备）。
+; 安装示例：
+;   pnputil /add-driver .\NmiCallbackShellcodeDetector.inf /install
+; 开发机也可用工具直接 sc create / sc start 加载 .sys；生产环境必须使用已签名包。
+;
+
+[Version]
+Signature="$WINDOWS NT$"
+Class=System
+ClassGuid={4d36e97d-e325-11ce-bfc1-08002be10318}
+Provider=%ProviderName%
+DriverVer=
+CatalogFile=NmiCallbackShellcodeDetector.cat
+PnpLockdown=1
+
+[DestinationDirs]
+DefaultDestDir = 13
+
+[SourceDisksNames]
+1 = %DiskName%,,,""
+
+[SourceDisksFiles]
+NmiCallbackShellcodeDetector.sys = 1,,
+
+[DefaultInstall.NTAMD64]
+CopyFiles = DriverFiles
+
+[DefaultInstall.NTAMD64.Services]
+AddService = NmiCallbackShellcodeDetector,, NmiCallbackShellcodeDetector.Service
+
+[DriverFiles]
+NmiCallbackShellcodeDetector.sys
+
+[NmiCallbackShellcodeDetector.Service]
+DisplayName    = %ServiceName%
+ServiceType    = 1          ; SERVICE_KERNEL_DRIVER
+StartType      = 3          ; SERVICE_DEMAND_START
+ErrorControl   = 1          ; SERVICE_ERROR_NORMAL
+ServiceBinary  = %13%\NmiCallbackShellcodeDetector.sys
+
+[Strings]
+ProviderName  = "NmiCallbackShellcodeDetector"
+DiskName      = "NmiCallbackShellcodeDetector Source Disk"
+ServiceName   = "NMI Callback User-Mode Shellcode Detector"

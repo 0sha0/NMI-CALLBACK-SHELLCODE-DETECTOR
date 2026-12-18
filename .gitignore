@@ -1,0 +1,44 @@
+# Visual Studio
+.vs/
+*.suo
+*.user
+*.vcxproj.user
+*.vsidx
+*.ipch
+*.VC.db
+*.VC.db-shm
+*.VC.db-wal
+*.VC.opendb
+*.db
+
+# Build outputs
+x64/
+Debug/
+Release/
+obj/
+dist/
+*.obj
+*.pdb
+*.ilk
+*.idb
+*.exp
+*.lib
+*.tlog
+*.log
+*.lastbuildstate
+*.build.CppClean.log
+*.vcxproj.FileListAbsolute.txt
+
+# Driver/package outputs and signing material
+*.sys
+*.cat
+*.cer
+*.pfx
+*.p12
+*.snk
+*.cab
+*.zip
+
+# Local test payloads and screenshots
+payload.bin
+*.dmp
